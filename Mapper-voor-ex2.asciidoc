@@ -1,0 +1,32 @@
+    def mapper(self, data):
+        try:
+            tweet = data[4].strip()
+	    date = data[5].strip()
+	    date = date[12:].strip('"')
+	    emotweets = []
+	    if date[0].isdigit():
+            	if ":)" in tweet:
+			tuple = (":)", date);
+			emotweets.append(tuple)
+            	if ":(" in tweet:
+			tuple = (":(", date);
+			emotweets.append(tuple)
+            	if "happy" in tweet:
+			tuple = ("happy", date);
+			emotweets.append(tuple)
+            	if "sad" in tweet:
+			tuple = ("sad", date);
+			emotweets.append(tuple)
+            	if "lonely" in tweet:
+			tuple = ("lonely", date);
+			emotweets.append(tuple)
+            	if "XD" in tweet:
+			tuple = ("XD", date);
+			emotweets.append(tuple)
+
+            self.tweet_number += 1
+        except Exception as e:
+            self.skipped += e
+            pass
+        for emotweet in emotweets:
+            print emotweet[0], emotweet[1]
